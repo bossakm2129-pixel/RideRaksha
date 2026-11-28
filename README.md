@@ -1,20 +1,23 @@
-# Screenshot Exact Match
+# 🛡️ RideRaksha - Women's Travel Safety App
 
-Implement exactly the screenshot and nothing else
+RideRaksha is a women's safety app that provides live safety during cab / auto rides.
 
-This project was built with [Lovable](https://lovable.dev).
+## ✨ Features
+- 🔴 *One-Tap SOS* - Emergency alert + location share in one click
+- 📍 *Live Trip Tracking* - Real-time cab tracking with route map
+- 🚨 *Route Deviation Alert* - Alert in 10 sec if cab goes on wrong route
+- 📞 *Fake Call* - Give yourself a fake call if you feel unsafe
+- 👨‍👩‍👧 *Trusted Contacts* - Auto-share live location with family
+- ✅ *Driver Verification* - Full driver verification before ride
 
-## Build with Lovable
+## 🎬 Demo
+Turn ON Demo Mode and start Live Trip - Cab will auto-move and deviation alert will show.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/0df3568d-7456-4488-9361-e3aaa351a56e).
+## 🛠️ Tech Stack
+React + Vite + Tailwind CSS + TypeScript
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## 👨‍💻 Built With
+Built with Lovable for Buildathon
 
 ```sh
 git clone <this-repository-url>
