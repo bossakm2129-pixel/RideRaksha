@@ -1,4 +1,5 @@
 export const SOS_COUNTDOWN = 10;
+export const DEMO_DEVIATION_DELAY_MS = 10_000;
 export type Contact = { id: string; name: string; relation: string; phone: string; initials: string; tone: string };
 export type Trip = { id: string; from: string; to: string; date: string; fare: number; vehicle: string };
 export const initialContacts: Contact[] = [
