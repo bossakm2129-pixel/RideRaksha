@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep demo contacts, active trips and history in the root-mounted DemoProvider so navigation preserves in-memory demo state without a backend.
+- Use separate TanStack leaf routes for each screen and a shared root AppShell so direct links and mobile navigation work consistently.
+- Keep emergency actions explicitly simulated with no automatic phone calls, microphone access or external notifications to avoid misleading users.
+- Define visual roles and responsive layout in src/styles.css and reuse design-system controls for interactions.

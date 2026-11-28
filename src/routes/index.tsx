@@ -1,23 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, Car, Heart, ShieldCheck, Siren, Users } from 'lucide-react';
+import journey from '@/assets/safe-journey.jpg';
+import { Button } from '@/components/ui/button';
+import { ContactRow, SafeBadge, StartLink, TripRow } from '@/components/rideraksha/shared';
+import { useDemo } from '@/components/rideraksha/state';
+import { pageHead } from '@/lib/demo';
+export const Route=createFileRoute('/')({head:()=>pageHead('Your safety dashboard','Your journey, your control. Start a safer ride with RideRaksha, your women’s travel safety companion.'),component:Dashboard});
+function Dashboard(){const {contacts,trips,activeTrip}=useDemo();return <><div className="flex items-start justify-between gap-3"><div><p className="eyebrow mb-1.5">YOUR EVERYDAY SAFETY COMPANION</p><h1 className="page-heading">Hello, Priya <span className="text-2xl">👋</span></h1><p className="mt-2 text-sm text-muted-foreground">Wherever you're headed, we've got your back.</p></div><div className="mt-7"><SafeBadge label="You Are Safe"/></div></div><section className="journey-banner"><div className="journey-copy"><div className="mb-3 flex items-center gap-2 text-xs font-semibold text-primary"><ShieldCheck size={16}/> A safer ride starts here</div><h2>Your destination.<br/>Your peace of mind.</h2><p>Travel with confidence. Keep your loved ones close, every kilometre of the way.</p>{activeTrip?<Button asChild className="start-button"><Link to="/live-trip">Return to Live Trip <ArrowRight/></Link></Button>:<StartLink/>}<div className="mt-4 flex items-center gap-1.5 text-[10px] text-muted-foreground"><ShieldCheck size={12}/> Private. Protected. Always in your control.</div></div><img className="journey-illustration" src={journey} width={1024} height={768} alt="A woman standing confidently beside her taxi with a safety shield"/></section><section className="stats-grid"><div className="panel stat-card"><div className="icon-tile"><Car size={22}/></div><div><p className="eyebrow">Total Safe Trips</p><p className="stat-number">{24+trips.length-3}<span className="ml-2 text-[10px] font-medium text-success hidden lg:inline">All safe</span></p></div></div><Link to="/contacts" className="panel stat-card"><div className="icon-tile pink"><Users size={22}/></div><div><p className="eyebrow">Trusted Contacts</p><p className="stat-number">{contacts.length}<span className="ml-2 text-[10px] font-medium text-muted-foreground hidden lg:inline">By your side</span></p></div></Link><Link to="/sos" className="panel stat-card"><div className="icon-tile green"><ShieldCheck size={22}/></div><div><p className="eyebrow">Emergency SOS</p><p className="stat-number text-success">Ready<span className="ml-2 text-[10px] font-medium hidden lg:inline">24/7</span></p></div></Link></section><div className="dashboard-columns"><section><div className="section-top"><h2 className="section-heading">Recent journeys</h2><Link to="/history" className="flex items-center gap-1 text-xs font-semibold text-primary">View all <ArrowRight size={13}/></Link></div><div className="panel">{trips.slice(0,3).map(trip=><TripRow key={trip.id} trip={trip}/>)}</div><div className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground"><ShieldCheck size={13} className="text-success"/> Every safe arrival is a little victory.</div></section><section><div className="section-top"><h2 className="section-heading">Your safety circle</h2><Link to="/contacts" className="text-xs font-semibold text-primary">Manage</Link></div><div className="panel">{contacts.slice(0,3).map(contact=><ContactRow key={contact.id} contact={contact}/>)}</div><div className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground"><Heart size={13} className="text-pink"/> The people who make you feel at home.</div></section></div><section className="safety-strip"><div className="icon-tile pink"><ShieldCheck size={23}/></div><div className="flex-1"><h2 className="text-sm font-semibold">A small habit. A safer journey.</h2><p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">Always check that the vehicle number matches before you get in.</p></div><Button asChild variant="ghost" size="icon" className="tip-action" aria-label="Read safety tips"><Link to="/safety-tips"><ArrowRight/></Link></Button></section><p className="mt-6 text-center text-[10px] text-muted-foreground flex items-center justify-center gap-1.5"><Siren size={11}/> Demo mode · No real emergency calls or alerts are sent.</p></>}

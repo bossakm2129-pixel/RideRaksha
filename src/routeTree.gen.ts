@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as LiveTripRouteImport } from './routes/live-trip'
+import { Route as SafetyTipsRouteImport } from './routes/safety-tips'
+import { Route as SosRouteImport } from './routes/sos'
+import { Route as StartTripRouteImport } from './routes/start-trip'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactsRoute = ContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveTripRoute = LiveTripRouteImport.update({
+  id: '/live-trip',
+  path: '/live-trip',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetyTipsRoute = SafetyTipsRouteImport.update({
+  id: '/safety-tips',
+  path: '/safety-tips',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SosRoute = SosRouteImport.update({
+  id: '/sos',
+  path: '/sos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartTripRoute = StartTripRouteImport.update({
+  id: '/start-trip',
+  path: '/start-trip',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contacts': typeof ContactsRoute
+  '/history': typeof HistoryRoute
+  '/live-trip': typeof LiveTripRoute
+  '/safety-tips': typeof SafetyTipsRoute
+  '/sos': typeof SosRoute
+  '/start-trip': typeof StartTripRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contacts': typeof ContactsRoute
+  '/history': typeof HistoryRoute
+  '/live-trip': typeof LiveTripRoute
+  '/safety-tips': typeof SafetyTipsRoute
+  '/sos': typeof SosRoute
+  '/start-trip': typeof StartTripRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contacts': typeof ContactsRoute
+  '/history': typeof HistoryRoute
+  '/live-trip': typeof LiveTripRoute
+  '/safety-tips': typeof SafetyTipsRoute
+  '/sos': typeof SosRoute
+  '/start-trip': typeof StartTripRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contacts'
+    | '/history'
+    | '/live-trip'
+    | '/safety-tips'
+    | '/sos'
+    | '/start-trip'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contacts'
+    | '/history'
+    | '/live-trip'
+    | '/safety-tips'
+    | '/sos'
+    | '/start-trip'
+  id:
+    | '__root__'
+    | '/'
+    | '/contacts'
+    | '/history'
+    | '/live-trip'
+    | '/safety-tips'
+    | '/sos'
+    | '/start-trip'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactsRoute: typeof ContactsRoute
+  HistoryRoute: typeof HistoryRoute
+  LiveTripRoute: typeof LiveTripRoute
+  SafetyTipsRoute: typeof SafetyTipsRoute
+  SosRoute: typeof SosRoute
+  StartTripRoute: typeof StartTripRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contacts': {
+      id: '/contacts'
+      path: '/contacts'
+      fullPath: '/contacts'
+      preLoaderRoute: typeof ContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live-trip': {
+      id: '/live-trip'
+      path: '/live-trip'
+      fullPath: '/live-trip'
+      preLoaderRoute: typeof LiveTripRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety-tips': {
+      id: '/safety-tips'
+      path: '/safety-tips'
+      fullPath: '/safety-tips'
+      preLoaderRoute: typeof SafetyTipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sos': {
+      id: '/sos'
+      path: '/sos'
+      fullPath: '/sos'
+      preLoaderRoute: typeof SosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/start-trip': {
+      id: '/start-trip'
+      path: '/start-trip'
+      fullPath: '/start-trip'
+      preLoaderRoute: typeof StartTripRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactsRoute: ContactsRoute,
+  HistoryRoute: HistoryRoute,
+  LiveTripRoute: LiveTripRoute,
+  SafetyTipsRoute: SafetyTipsRoute,
+  SosRoute: SosRoute,
+  StartTripRoute: StartTripRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
